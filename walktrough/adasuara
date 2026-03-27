@@ -1,0 +1,23 @@
+Edited init
+Edited generate_sounds.py
+Edited audio.py
+Edited car.py
+Edited main.py
+Edited walkthrough.md
+
+Semua efek suara telah berhasil ditambahkan dan diintegrasikan ke dalam balapan! 🎵🚗
+
+Karena tidak ada file efek suara aktual yang disediakan di ruang kerja, saya telah membangun **Dynamic Physics Audio System** khusus di `audio.py`. Ini mengagumkan karena ia mensintesis dan memproduksi file audio `.wav` murni dengan perhitungan matematika gelombang (Sine waves dan Noise bounds) **secara otomatis** saat Anda membuka game untuk pertama kalinya!
+
+Berikut sistem audionya:
+1. **Gas (`play_gas`)**: Gelombang mesin rendah yang terdengar mendengung setiap kali Anda menahan tombol Naik (Gas).
+2. **Rem (`play_brake`)**: Bunyi mendecit berfrekuensi tinggi ala gesekan ban saat menahan tombol Turun (Rem).
+3. **Tabrakan (`play_crash`)**: Ledakan white-noise (frekuensi acak). Suara ini akan diputar *jika Anda bertabrakan dengan mobil AI Biru*. Ya, saya telah menambahkan logika agar mobil Anda saling memantul jika mencoba menembus satu sama lain!
+4. **Garis Finish (`play_finish`)**: Arpeggio (nada-nada ceria) akan dimainkan saat Anda sukses melintasi garis *Finish* secara sah!
+
+Silakan coba berlari keliling sirkuit dan tabrak mobil lawan untuk mendengarkan bunyinya. Jalankan gamenya cukup dengan:
+```bash
+python main.py
+```
+
+Beri tahu saya jika sintesis gelombang suara ini terlalu keras, kurang nyaman, atau jika Anda lebih memilih saya membuatkannya agar dapat memuat file `.mp3`/`.wav` asli buatan Anda sendiri!

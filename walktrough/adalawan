@@ -1,0 +1,29 @@
+# Track & Race Logic Implementation Walkthrough
+
+Your new racing circuit features have been successfully developed and integrated!
+
+## Features Implemented
+
+1. **Circuit Physics Track**:
+   - I have designed a large loop track that perfectly fits your new `1900x1000` screen resolution.
+   - A bold finish-line officially marks the starting segment.
+   - **Off-Track Penalty**: The core physics system now monitors if the car's center coordinates fall outside the track segment radius. If you drive over the green "grass" background, the car experiences heavily amplified frictional drag, significantly slowing you down exactly as real drifting off-road would.
+
+2. **AI Racing Opponent (Blue Car)**:
+   - Alongside your car, a secondary AI-controlled car is spawned natively into the physics loop.
+   - It autonomously calculates angles to track waypoints, steers securely towards them, and drives at a capped speed limit (`AI_SPEED_LIMIT`), allowing you to focus on managing your own velocity correctly to beat it.
+   - The AI interacts with the same physics environment, including suffering grass friction if it cuts corners too sharply.
+
+3. **Race Management UI**:
+   - Added interactive clickable **Start** and **Stop** buttons overlayed in the top left to manually trigger the active race timer (`current_time`).
+   - A background checkpoint validation mechanism silently tracks the player passing through geometric sectors of the track. This prevents players from cheating by reversing back over the finish line. You must traverse at least half the circuit sequentially for a lap time to log successfully.
+   - Completed lap times are saved to an array and displayed beneath the main clock.
+
+## Testing Your Track
+
+You can run your game as usual:
+```bash
+python main.py
+```
+
+Have fun racing the AI! You can adjust the AI's intelligence max speed (`AI_SPEED_LIMIT`), the severity of the grass penalty (`OFF_TRACK_FRICTION`) or the road's width (`TRACK_WIDTH`) anytime directly inside `settings.py`.
